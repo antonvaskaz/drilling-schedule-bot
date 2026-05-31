@@ -13,3 +13,13 @@
   - Stack: Python 3.11, aiogram 3, supabase-py, openai, anthropic.
 - GitHub CLI is not installed and no GitHub token is present in the environment, so the remote GitHub repository is blocked until GitHub access is available.
 
+## 2026-06-01 · B0.2
+
+- Added Python 3.11 project scaffold with aiogram 3, supabase-py, openai and anthropic dependencies.
+- Added Railway webhook entrypoint: `python -m bot.main`, `/health` route, webhook registration via `WEBHOOK_BASE_URL`.
+- Added env template for Telegram, Supabase, OpenAI, Anthropic and Railway settings.
+- Added package structure: `bot/handlers/`, `bot/services/`, `bot/keyboards/`, `bot/prompts/`.
+- Added `/start`, `/today`, `/filter`, edit/delete callback scaffolding and voice placeholder.
+- Added strict `cells` helpers and tests: every DB write path must validate a 6-cell `{bg, runs[]}` payload.
+- Voice flow is intentionally preview-first; current scaffold does not write voice data directly to DB.
+- Verification: `python3 -m compileall bot tests` passes with local Python 3.14. `pytest` is not installed locally; full test run remains for the Python 3.11 environment.

@@ -1,0 +1,2 @@
+"""Drilling schedule Telegram bot."""
+

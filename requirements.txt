@@ -1,0 +1,6 @@
+aiogram>=3.7,<4
+anthropic>=0.34,<1
+openai>=1.30,<2
+pydantic-settings>=2.2,<3
+supabase>=2.4,<3
+

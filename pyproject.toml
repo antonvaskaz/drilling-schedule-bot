@@ -1,0 +1,29 @@
+[project]
+name = "drilling-schedule-bot"
+version = "0.1.0"
+description = "Telegram bot for Sasha's drilling schedule"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "aiogram>=3.7,<4",
+  "anthropic>=0.34,<1",
+  "openai>=1.30,<2",
+  "pydantic-settings>=2.2,<3",
+  "supabase>=2.4,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<9",
+  "ruff>=0.5,<1",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
