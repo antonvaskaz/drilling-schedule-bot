@@ -23,3 +23,11 @@
 - Added strict `cells` helpers and tests: every DB write path must validate a 6-cell `{bg, runs[]}` payload.
 - Voice flow is intentionally preview-first; current scaffold does not write voice data directly to DB.
 - Verification: `python3 -m compileall bot tests` passes with local Python 3.14. `pytest` is not installed locally; full test run remains for the Python 3.11 environment.
+
+## 2026-06-01 · B0.3
+
+- BotFather registration is complete; Anton provided the bot token out of band in chat.
+- Verified Telegram API access with `getMe`.
+- Bot username: `@burenie_grafik_bot`.
+- Bot display name: `График бурений`.
+- The token is intentionally not written to tracked files or logs.
