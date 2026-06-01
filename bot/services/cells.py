@@ -65,17 +65,15 @@ def validate_cells(cells: Any) -> list[dict[str, Any]]:
         for run_index, run in enumerate(cell["runs"]):
             if not isinstance(run, dict):
                 raise ValueError(f"cells[{index}].runs[{run_index}] must be an object")
+            highlight = run.get("highlight")
             normalized = {
                 "text": str(run.get("text") or ""),
                 "bold": bool(run.get("bold") or False),
                 "color": run.get("color") if run.get("color") is None else str(run.get("color")),
-                "highlight": (
-                    run.get("highlight") if run.get("highlight") is None else str(run.get("highlight"))
-                ),
+                "highlight": highlight if highlight is None else str(highlight),
                 "br": bool(run.get("br") or False),
             }
             runs.append(normalized)
         validated.append({"bg": cell["bg"], "runs": runs})
 
     return validated
-

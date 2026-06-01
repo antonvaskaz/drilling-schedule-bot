@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import asyncio
 from copy import deepcopy
-from datetime import date
+from datetime import UTC, date, datetime
 from typing import Any
 
 from supabase import Client, create_client
@@ -76,7 +76,10 @@ class Database:
             raise ValueError("Client row not found")
 
         cells = validate_cells(deepcopy(before["cells"]))
-        cells[COL_DATE_STATUS_MASTER] = plain_to_cell(new_value, bg=cells[COL_DATE_STATUS_MASTER]["bg"])
+        cells[COL_DATE_STATUS_MASTER] = plain_to_cell(
+            new_value,
+            bg=cells[COL_DATE_STATUS_MASTER]["bg"],
+        )
         after_patch = {
             "cells": cells,
             "date_plain": new_value.strip(),
@@ -173,9 +176,7 @@ class Database:
         def update() -> dict[str, Any]:
             patch = dict(after_patch)
             if patch.get("deleted_at") == "now()":
-                from datetime import datetime, timezone
-
-                patch["deleted_at"] = datetime.now(timezone.utc).isoformat()
+                patch["deleted_at"] = datetime.now(UTC).isoformat()
             response = client.table("clients").update(patch).eq("id", client_id).execute()
             after = response.data[0]
             client.table("change_log").insert(
@@ -191,4 +192,3 @@ class Database:
             return after
 
         return await asyncio.to_thread(update)
-

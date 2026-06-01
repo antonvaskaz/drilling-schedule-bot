@@ -20,9 +20,11 @@ def confirm_delete(client_id: str) -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(
         inline_keyboard=[
             [
-                InlineKeyboardButton(text="Да, удалить", callback_data=f"delete_confirm:{client_id}"),
+                InlineKeyboardButton(
+                    text="Да, удалить",
+                    callback_data=f"delete_confirm:{client_id}",
+                ),
                 InlineKeyboardButton(text="Отмена", callback_data=f"delete_cancel:{client_id}"),
             ]
         ]
     )
-
